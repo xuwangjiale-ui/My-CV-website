@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>网站内容 Demo 导览 | 524 Personal Site</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #34d399;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .top {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+    }
+    .top h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .top .sub { color: var(--muted); font-size: 0.85rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-left: auto; }
+    .btn {
+      display: inline-block;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--card);
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0369a1, #0ea5e9);
+      border-color: transparent;
+      color: #fff;
+    }
+    .btn-primary:hover { color: #fff; opacity: 0.95; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+    .intro {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+    /* Fake browser */
+    .browser {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .browser-top {
+      background: #334155;
+      padding: 0.5rem 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .dots { display: flex; gap: 5px; }
+    .dots span {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #64748b;
+    }
+    .dots span:nth-child(1) { background: #f87171; }
+    .dots span:nth-child(2) { background: #fbbf24; }
+    .dots span:nth-child(3) { background: #4ade80; }
+    .url-bar {
+      flex: 1;
+      background: #0f172a;
+      border-radius: 6px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-family: ui-monospace, monospace;
+    }
+    .browser-body {
+      background: #f8fafc;
+      color: #1e293b;
+      min-height: 200px;
+      padding: 0;
+    }
+    .browser-body iframe {
+      width: 100%;
+      height: 420px;
+      border: 0;
+      display: block;
+    }
+    .iframe-fallback {
+      padding: 1.25rem;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+    .step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 1.25rem;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.2);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-right: 0.5rem;
+    }
+    .step h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .step .en { color: var(--muted); font-size: 0.82rem; font-weight: 400; }
+    .mini {
+      background: #0f172a;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+    }
+    .mini strong { color: var(--ok); }
+    .mini ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+    .mini a { color: var(--accent); }
+    .map {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .map a {
+      text-align: center;
+      padding: 0.5rem;
+      border-radius: 8px;
+      background: #0f172a;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.82rem;
+      border: 1px solid var(--border);
+    }
+    .map a:hover { border-color: var(--accent); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 2rem 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>524 个人求职网站 · 内容 Demo</h1>
+      <div class="sub">对照课程 PDF 六区块，快速浏览正式站点里有什么</div>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="index.html" target="_blank" rel="noopener">打开正式网站 index.html</a>
+      <a class="btn" href="README.md" target="_blank" rel="noopener">README（含 GitHub Pages）</a>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <p class="intro">
+      本页是<strong>演示导览</strong>：用中文说明每个导航区块对应的作业要求；下方提供「伪浏览器」内嵌预览（需用本地服务器打开本文件夹，见文末）。答辩或给老师展示时，可<strong>先打开本页</strong>再点按钮进入完整站点。
+    </p>
+
+    <div class="browser" aria-label="Embedded site preview">
+      <div class="browser-top">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="url-bar">…/524-personal-site/index.html</div>
+      </div>
+      <div class="browser-body">
+        <iframe id="live" src="index.html" title="Embedded portfolio site"></iframe>
+        <div id="iframe-note" class="iframe-fallback" hidden>
+          <strong>内嵌预览不可用？</strong> 部分浏览器用 <code>file://</code> 打开时会拦截 iframe。
+          请在文件夹里运行 <code>python -m http.server 8080</code>，然后访问
+          <a href="http://localhost:8080/demo-showcase.html">http://localhost:8080/demo-showcase.html</a> 即可看到下方嵌入的完整网站。
+        </div>
+      </div>
+    </div>
+
+    <div class="map" aria-label="Jump to section in full site">
+      <a href="index.html#home" target="_blank">Home 定位</a>
+      <a href="index.html#about" target="_blank">About</a>
+      <a href="index.html#skills" target="_blank">Skills</a>
+      <a href="index.html#projects" target="_blank">Projects</a>
+      <a href="index.html#resume" target="_blank">Resume</a>
+      <a href="index.html#contact" target="_blank">Contact</a>
+    </div>
+
+    <h2 style="margin: 2rem 0 1rem; font-size: 1.05rem; color: var(--muted);">六区块与正式站点对应关系</h2>
+
+    <article class="step">
+      <h2><span class="step-num">1</span> Home / Headline <span class="en">(PDF §1)</span></h2>
+      <p style="margin:0;color:var(--muted);font-size:0.9rem;">一句求职定位 + 技能标签（Data Analytics / Python / SQL 等）。</p>
+      <div class="mini">
+        <strong>站点中位置：</strong> 顶部深蓝横幅 — 姓名 + 英文定位句 + 圆角标签行。<br>
+        <strong>演示话术示例：</strong> 「这里用一句话说明我找的是数据分析/BI 实习，下面标签对应 rubric 里要求的 key tags。」
+        <ul>
+          <li><a href="index.html#home" target="_blank">跳转到该区块 →</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="step">
+      <h2><span class="step-num">2</span> About Me <span class="en">(PDF §2)</span></h2>
+      <p style="margin:0;color:var(--muted);font-size:0.9rem;">3–8 句自我介绍、教育背景、2–4 条优势。</p>
+      <div class="mini">
+        <strong>站点中位置：</strong> About — 多段英文自述；岭大 AIBA；四条「Strengths」带勾选样式。<br>
+        <strong>演示话术示例：</strong> 「教育信息满足 school/major/graduation；优势用列表对应 business + teamwork。」
+        <ul>
+          <li><a href="index.html#about" target="_blank">跳转到 About →</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="step">
+      <h2><span class="step-num">3</span> Skills <span class="en">(PDF §3)</span></h2>
+      <p style="margin:0;color:var(--muted);font-size:0.9rem;">技术 / 业务 / 工具 三类，并与项目对齐。</p>
+      <div class="mini">
+        <strong>站点中位置：</strong> 三列卡片 Technical / Business / Tools；底部浅蓝框说明与两个 portfolio 项目的映射。<br>
+        <strong>演示话术示例：</strong> 「技能不是乱堆，而是对应后面的 Customer Analysis 与 Sales Dashboard。」
+        <ul>
+          <li><a href="index.html#skills" target="_blank">跳转到 Skills →</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="step">
+      <h2><span class="step-num">4</span> Projects（核心） <span class="en">(PDF §4)</span></h2>
+      <p style="margin:0;color:var(--muted);font-size:0.9rem;">至少两个项目卡片：Problem / Data / Approach / Outcome / Contribution（小组写清分工）。</p>
+      <div class="mini">
+        <strong>站点中位置：</strong> 两列项目卡 — 2025 Customer Data Analysis（个人）与 Sales Dashboard（小组）；每卡用 &lt;dl&gt; 列出六项信息；预留 GitHub 链接按钮。<br>
+        <strong>演示话术示例：</strong> 「每个项目都有业务问题、数据规模、方法、结果 impact、以及我在组里具体做了什么。」
+        <ul>
+          <li><a href="index.html#projects" target="_blank">跳转到 Projects →</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="step">
+      <h2><span class="step-num">5</span> Resume / CV <span class="en">(PDF §5)</span></h2>
+      <p style="margin:0;color:var(--muted);font-size:0.9rem;">可下载 PDF 或页内短简历摘要。</p>
+      <div class="mini">
+        <strong>站点中位置：</strong> 下载按钮指向 <code>assets/resume.pdf</code>；下方白色卡片为 Education / Projects 等短摘要（满足「页内简历」选项）。<br>
+        <strong>演示话术示例：</strong> 「正式提交前我会把真实 PDF 放进 assets；老师也可先看页内摘要。」
+        <ul>
+          <li><a href="index.html#resume" target="_blank">跳转到 Resume →</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="step">
+      <h2><span class="step-num">6</span> Contact <span class="en">(PDF §6)</span></h2>
+      <p style="margin:0;color:var(--muted);font-size:0.9rem;">邮箱必填；GitHub / LinkedIn / 电话可选。</p>
+      <div class="mini">
+        <strong>站点中位置：</strong> 列表展示 Email（mailto）、GitHub、LinkedIn、电话占位。<br>
+        <strong>演示话术示例：</strong> 「联系信息集中在一屏，方便评分老师核对。」
+        <ul>
+          <li><a href="index.html#contact" target="_blank">跳转到 Contact →</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="step" style="border-color:#0ea5e9;">
+      <h2 style="margin:0 0 0.5rem;">其他加分点（口头可提）</h2>
+      <ul style="margin:0;color:var(--muted);font-size:0.9rem;">
+        <li>响应式布局 + 粘性导航，手机也能看（rubric：accessibility / mobile-friendly）。</li>
+        <li>「Skip to main content」无障碍跳过链接。</li>
+        <li>GitHub Pages：根目录 <code>index.html</code> + <code>.nojekyll</code>，见 README。</li>
+      </ul>
+    </article>
+  </div>
+
+  <footer>
+    demo-showcase.html · 与 index.html 同目录 · 展示用非作业提交主页面
+  </footer>
+
+  <script>
+    (function () {
+      var iframe = document.getElementById("live");
+      var note = document.getElementById("iframe-note");
+      iframe.addEventListener("load", function () {
+        try {
+          if (!iframe.contentWindow || !iframe.contentWindow.location.href) return;
+        } catch (e) {
+          iframe.style.display = "none";
+          note.hidden = false;
+        }
+      });
+      iframe.addEventListener("error", function () {
+        iframe.style.display = "none";
+        note.hidden = false;
+      });
+      setTimeout(function () {
+        if (window.location.protocol === "file:") {
+          try {
+            var href = iframe.contentWindow.location.href;
+            if (!href) throw new Error("blocked");
+          } catch (err) {
+            iframe.style.display = "none";
+            note.hidden = false;
+          }
+        }
+      }, 400);
+    })();
+  </script>
+</body>
+</html>

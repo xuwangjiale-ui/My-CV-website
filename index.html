@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Wangjiale Xu — Business and Data Analytics portfolio. Lingnan University AIBA. Seeking data analytics internships.">
+  <title>Wangjiale Xu | Data & Business Analytics</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <h1>Wangjiale Xu</h1>
+    <p class="headline" id="home">
+      I am seeking an <strong>internship in data analytics or business intelligence</strong> where I can turn messy operational data into clear metrics, dashboards, and recommendations that support commercial decisions.
+    </p>
+    <div class="tag-row" aria-label="Key skills and focus areas">
+      <span class="tag">Data Analytics</span>
+      <span class="tag">Python</span>
+      <span class="tag">SQL</span>
+      <span class="tag">Visualization</span>
+      <span class="tag">KPI &amp; Reporting</span>
+    </div>
+  </header>
+
+  <nav class="site-nav" aria-label="Primary">
+    <div class="inner">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#resume">Resume</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <main id="main" class="container">
+    <!-- (1) Home headline is in header; this section expands welcome -->
+    <section id="welcome" aria-labelledby="welcome-heading">
+      <h2 id="welcome-heading">Welcome</h2>
+      <p class="lead">
+        This site summarizes who I am, what I can build with data, and two representative projects from my coursework and practice.
+        Use the navigation above to jump to any section; everything is on one page for simple grading and mobile reading.
+      </p>
+    </section>
+
+    <!-- (2) About Me -->
+    <section id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About Me</h2>
+      <p>
+        I am Wangjiale Xu, an undergraduate at <strong>Hong Kong Lingnan University</strong> majoring in
+        <strong>Artificial Intelligence and Business Analytics (AIBA)</strong>, with an expected graduation in <strong>June 2026</strong>.
+        I enjoy translating business questions into measurable problems: defining the right KPIs, checking data quality, and explaining results to non-technical stakeholders.
+      </p>
+      <p>
+        Through coursework and projects I have worked end-to-end on small and medium-sized datasets—from SQL-style tabular extracts to Python notebooks for exploration and visualization.
+        I care about reproducible steps (documented cleaning rules, versioned code) so that analyses can be reviewed and extended by a team.
+      </p>
+      <p>
+        My goal for the next internship is to contribute to a data or BI team where I can strengthen skills in production-style reporting, stakeholder communication, and possibly experimentation basics (A/B tests, cohort views) under mentorship.
+      </p>
+
+      <h3>Education</h3>
+      <ul>
+        <li><strong>Institution:</strong> Hong Kong Lingnan University</li>
+        <li><strong>Program:</strong> BSc, Artificial Intelligence and Business Analytics (AIBA)</li>
+        <li><strong>Expected graduation:</strong> June 2026</li>
+      </ul>
+
+      <h3>Strengths / focus areas</h3>
+      <ul class="check">
+        <li>Structured problem solving: clarify the decision, define metrics, then choose analysis over “random charts”.</li>
+        <li>Hands-on analytics stack: Python (pandas), SQL-style logic, Excel for quick business checks, and BI tools for dashboards.</li>
+        <li>Clear communication: short written summaries and visuals aimed at managers, not only technical peers.</li>
+        <li>Collaboration: experience splitting tasks in group projects while keeping shared data definitions consistent.</li>
+      </ul>
+    </section>
+
+    <!-- (3) Skills -->
+    <section id="skills" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Skills</h2>
+      <p class="lead">
+        Grouped to match how I work in projects: technical depth, business judgment, and tooling.
+      </p>
+      <div class="skills-grid">
+        <div class="skill-block">
+          <h3>Technical</h3>
+          <ul>
+            <li>Python: pandas, NumPy; Jupyter workflows</li>
+            <li>SQL: joins, aggregations, filters for reporting extracts</li>
+            <li>Statistics: descriptive stats, basic inference awareness</li>
+            <li>Visualization: matplotlib / seaborn-style plots; BI charts</li>
+          </ul>
+        </div>
+        <div class="skill-block">
+          <h3>Business</h3>
+          <ul>
+            <li>Problem framing and scope control</li>
+            <li>KPI design and variance explanations</li>
+            <li>Data-driven recommendations with limitations stated</li>
+            <li>Reporting and short storytelling for decisions</li>
+          </ul>
+        </div>
+        <div class="skill-block">
+          <h3>Tools</h3>
+          <ul>
+            <li>Jupyter Notebook</li>
+            <li>Microsoft Excel (PivotTables, lookups)</li>
+            <li>Power BI / Tableau (dashboard coursework)</li>
+            <li>Git / GitHub for code sharing</li>
+          </ul>
+        </div>
+      </div>
+      <p class="skill-note">
+        <strong>Alignment with projects:</strong> Python + visualization support the <em>Customer Data Analysis</em> project;
+        Power BI and KPI thinking support the <em>Sales Dashboard</em> group work; SQL-style logic applies whenever data is relational or needs reproducible filters.
+      </p>
+    </section>
+
+    <!-- (4) Projects — core rubric: 2+ cards with full fields -->
+    <section id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects (Portfolio)</h2>
+      <p class="lead">
+        Below are two projects that follow the course “project card” structure: business problem, data, method, outcome, and my contribution (including group role where relevant).
+      </p>
+
+      <div class="card-grid two">
+        <article class="project-card">
+          <h3>Customer Data Analysis</h3>
+          <p class="project-meta"><time datetime="2025">2025</time> · Individual project</p>
+          <dl>
+            <dt>Problem</dt>
+            <dd>
+              A retail-style business needed to understand <strong>who buys what</strong> and whether simple segments (e.g., frequency vs. spend) could guide targeted promotions instead of one-size-fits-all messaging.
+            </dd>
+            <dt>Data</dt>
+            <dd>
+              Tabular customer transaction dataset, approximately <strong>5,000 records</strong>; fields included customer id, order dates, product categories, and order values (anonymized coursework data).
+            </dd>
+            <dt>Approach</dt>
+            <dd>
+              Data cleaning (missing values, duplicates), exploratory analysis in Python, RFM-style views where applicable, and charts to compare segment profiles and category mix.
+            </dd>
+            <dt>Outcome / impact</dt>
+            <dd>
+              Identified <strong>distinct customer segments</strong> with different spend and category preferences; summarized <strong>actionable next steps</strong> (which segments to prioritize for tests) in a short narrative for a “manager audience”.
+            </dd>
+            <dt>My contribution</dt>
+            <dd>
+              End-to-end individual work: analysis plan, code, visualizations, and written interpretation.
+            </dd>
+          </dl>
+          <div class="project-links">
+            <a class="btn btn-outline" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub (replace with repo)</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h3>Sales Performance Dashboard</h3>
+          <p class="project-meta"><time datetime="2025">2025</time> · Group project</p>
+          <dl>
+            <dt>Problem</dt>
+            <dd>
+              Sales leadership wanted a <strong>single place to monitor KPIs</strong> (revenue, product mix, trends over time) instead of static spreadsheets that were updated manually each week.
+            </dd>
+            <dt>Data</dt>
+            <dd>
+              Sales dataset with <strong>products, regions, dates, and revenue</strong>; multiple tables were aligned for consistent time periods and product hierarchy used in charts.
+            </dd>
+            <dt>Approach</dt>
+            <dd>
+              Requirements workshop with the team, data model sketch in Power BI, DAX-style measures where needed for KPIs, and interactive slicers for region and product.
+            </dd>
+            <dt>Outcome / impact</dt>
+            <dd>
+              Delivered an <strong>interactive Power BI dashboard</strong> for KPI tracking; reduced time to answer recurring “how did we do this month?” questions by centralizing definitions in the report.
+            </dd>
+            <dt>My contribution</dt>
+            <dd>
+              Co-owned the <strong>visual design and chart layout</strong>; built several key visuals and slicers; supported data checks so that team members’ parts used the same field definitions.
+            </dd>
+          </dl>
+          <div class="project-links">
+            <a class="btn btn-outline" href="https://github.com/" target="_blank" rel="noopener noreferrer">Report / repo (replace)</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- (5) Resume -->
+    <section id="resume" aria-labelledby="resume-heading">
+      <h2 id="resume-heading">Resume / CV</h2>
+      <p class="lead">
+        Add your CV as <code>assets/resume.pdf</code> in this project folder (same level as <code>index.html</code>’s <code>assets</code> folder), or change the button below to a Google Drive “anyone with link can view” URL. Until the file exists, the link may show 404 — that is expected until you upload.
+      </p>
+      <div class="resume-actions">
+        <a class="btn btn-primary" href="assets/resume.pdf" download>Download resume (PDF)</a>
+        <a class="btn btn-outline" href="#contact">Request CV by email</a>
+      </div>
+      <div class="resume-summary">
+        <h3>Short on-site summary</h3>
+        <ul>
+          <li><strong>Education:</strong> Lingnan University, AIBA, expected June 2026.</li>
+          <li><strong>Analytics:</strong> Python (pandas), SQL-style analysis, Excel, Power BI dashboards.</li>
+          <li><strong>Projects:</strong> Customer segmentation analysis (2025); group sales dashboard (2025).</li>
+          <li><strong>Objective:</strong> Data analytics / BI internship, Hong Kong or remote where applicable.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- (6) Contact -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <p class="lead">Primary channel for recruiters and course staff: email (required).</p>
+      <ul class="contact-list">
+        <li><strong>Email</strong> <a href="mailto:yourname@ln.edu.hk">yourname@ln.edu.hk</a> <span class="muted">(replace with your Lingnan or personal email)</span></li>
+        <li><strong>GitHub</strong> <a href="https://github.com/" target="_blank" rel="noopener noreferrer">github.com/yourusername</a></li>
+        <li><strong>LinkedIn</strong> <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">Optional — add your profile URL</a></li>
+        <li><strong>Phone</strong> <span>+852 — optional</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <time datetime="2026">2026</time> Wangjiale Xu · Personal job-seeking site · 524 Individual Project</p>
+  </footer>
+</body>
+</html>
